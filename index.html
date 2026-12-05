@@ -57,6 +57,36 @@
 
         /* 애드센스 광고가 뜰 예비 공간 */
         .ad-space { margin-top: 50px; width: 100%; max-width: 728px; min-height: 90px; }
+
+        /* 카드 클릭 후 Streamlit 앱으로 넘어가는 동안의 로딩 오버레이 */
+        #nav-loading {
+            position: fixed; inset: 0; z-index: 9999;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(8, 12, 24, 0.72);
+            -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transition: opacity .18s ease, visibility .18s ease;
+        }
+        #nav-loading.on { opacity: 1; visibility: visible; }
+        .nav-loading-card {
+            display: flex; align-items: center; gap: 12px;
+            padding: 16px 22px; border-radius: 18px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+            font-size: 1rem; font-weight: 700; color: #E2E8F0;
+        }
+        .nav-spinner {
+            width: 20px; height: 20px; border-radius: 50%; flex: 0 0 auto;
+            border: 2px solid rgba(59, 130, 246, 0.25); border-top-color: #3B82F6;
+            animation: navSpin .7s linear infinite;
+        }
+        @keyframes navSpin { to { transform: rotate(360deg); } }
+        @media (max-width: 480px) {
+            .nav-loading-card { padding: 14px 18px; font-size: 0.92rem; gap: 10px; }
+            .nav-spinner { width: 18px; height: 18px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .nav-spinner { animation-duration: 1.6s; } }
     </style>
 </head>
 <body>
@@ -112,6 +142,59 @@
 
     <div class="ad-space">
         </div>
+
+    <div id="nav-loading" aria-hidden="true">
+        <div class="nav-loading-card" role="status" aria-live="polite">
+            <span class="nav-spinner"></span>
+            <span>앱으로 이동 중이에요...</span>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var overlay = document.getElementById('nav-loading');
+            if (!overlay) return;
+            var timer = null;
+
+            function hideOverlay() {
+                if (timer) { clearTimeout(timer); timer = null; }
+                overlay.classList.remove('on');
+                overlay.setAttribute('aria-hidden', 'true');
+            }
+
+            function showOverlay() {
+                overlay.classList.add('on');
+                overlay.setAttribute('aria-hidden', 'false');
+                // 이동이 실패해 이 페이지에 남더라도 12초 뒤 스스로 사라진다
+                if (timer) clearTimeout(timer);
+                timer = setTimeout(hideOverlay, 12000);
+            }
+
+            function bind() {
+                var links = document.querySelectorAll('.enter-btn');
+                for (var i = 0; i < links.length; i++) {
+                    links[i].addEventListener('click', function (ev) {
+                        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+                        if (ev.button && ev.button !== 0) return;
+                        if (this.getAttribute('target') === '_blank') return;
+                        if (!this.getAttribute('href')) return;
+                        showOverlay();
+                    });
+                }
+            }
+
+            // 뒤로가기·앞으로가기(bfcache 복원)로 돌아오면 오버레이가 남지 않게 초기화
+            window.addEventListener('pageshow', hideOverlay);
+            window.addEventListener('pagehide', hideOverlay);
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bind);
+            } else {
+                bind();
+            }
+            hideOverlay();
+        })();
+    </script>
 
 </body>
 </html>
