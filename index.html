@@ -39,6 +39,18 @@
         }
         .service-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 6px; }
         .service-desc { font-size: 0.92rem; color: #94A3B8; line-height: 1.5; margin-bottom: 16px; }
+
+        /* 효민 포털 카드: PC 접속 추천 안내 칩 */
+        .pc-chip {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: rgba(96, 165, 250, 0.16);
+            border: 1px solid rgba(96, 165, 250, 0.5);
+            color: #BFDBFE;
+            font-size: 0.8rem; font-weight: 700; letter-spacing: 0.2px;
+            padding: 7px 14px; border-radius: 999px;
+            margin: 2px 0 12px;
+        }
+        .pc-chip .pc-chip-ico { font-size: 0.88rem; line-height: 1; }
         .enter-btn {
             display: inline-block;
             background: linear-gradient(135deg, #2563EB, #3B82F6);
@@ -98,8 +110,10 @@
 
         <div class="service-card primary">
             <div class="service-name">🏠 효민 포털</div>
+            <div class="pc-chip"><span class="pc-chip-ico" aria-hidden="true">🖥️</span> PC 접속 추천</div>
             <div class="service-desc">
-                도파민 넘치는 경제 게임부터 다양한 콘텐츠까지, 여러 서비스를 한 번에 즐기고 싶다면 여기서 시작하세요.
+                미니게임은 PC에서 쾌적하게 즐길 수 있어요. 도파민 넘치는 경제 게임부터 다양한 콘텐츠까지,
+                여러 서비스를 한 번에 즐기고 싶다면 여기서 시작하세요.
             </div>
             <a href="https://hyomin-app-2gv2xbsxqhrftspwcpgqqw.streamlit.app" class="enter-btn">
                 포털 입장하기 🚀
