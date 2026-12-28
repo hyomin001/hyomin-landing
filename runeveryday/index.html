@@ -184,7 +184,7 @@
     </div>
 
     <div class="notice">
-      💤 <b>처음 열 때 잠깐 기다릴 수 있어요.</b> 무료 서버를 쓰고 있어서 한동안 아무도 안 열었으면 첫 화면이 10~40초 걸려요. 한 번 깨면 바로 열리고, 이 페이지를 여는 동안 미리 깨워 둘게요.
+      💤 <b>처음 열 때 잠깐 기다릴 수 있어요.</b> 무료 서버를 쓰고 있어서 한동안 아무도 안 열었으면 첫 화면이 10~40초 걸려요. 한 번 깨면 바로 열리고, 그 뒤에는 금방 열려요.
       <br /><br />
       📵 <b>러닝 중에는 화면을 끄지 마세요.</b> 브라우저 기반 앱이라 화면이 꺼지거나 다른 앱으로 오래 가면 GPS 기록이 끊길 수 있어요(앱 안에 화면 꺼짐 방지 기능이 있어요).
     </div>
@@ -289,17 +289,10 @@
         } else { copyFallback(); }
       });
 
-      // 6) 설치 페이지를 여는 동안 Streamlit 서버를 미리 깨워 둔다(CORS 없이 GET 한 번)
-      var warmed = false;
-      function warm() {
-        if (warmed) return; warmed = true;
-        try { fetch(APP_URL, { mode: 'no-cors', cache: 'no-store', credentials: 'omit' }).catch(function () {}); } catch (e) {}
-      }
-      if (isIOS || isAndroid) { setTimeout(warm, 600); }
+      // 6) '바로 시작하기'를 누르면 열 상태 문구 안내
       var goBtn = document.getElementById('goBtn');
       if (goBtn) {
-        goBtn.addEventListener('pointerdown', warm);
-        goBtn.addEventListener('click', function () { warm(); say('RunEveryDay를 여는 중이에요… 잠들어 있으면 잠깐(10~40초) 걸릴 수 있어요.'); });
+        goBtn.addEventListener('click', function () { say('RunEveryDay를 여는 중이에요… 잠들어 있으면 첫 화면이 10~40초 걸릴 수 있어요.'); });
       }
 
       // 7) 서비스 워커 등록(설치 요건 + 오프라인에서도 설치 페이지가 뜨게)
