@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>RunEveryDay — 홈 화면에 앱으로 설치</title>
+  <meta name="description" content="누구나 함께 뛰는 오픈 러닝 플랫폼 RunEveryDay. 홈 화면에 앱처럼 설치하고, 링크 하나로 친구에게 공유하세요. 실시간 GPS·코스 지도·AI 코치·오픈 레이스." />
+  <meta name="theme-color" content="#0A0D10" />
+  <link rel="canonical" href="https://dopahyomin.site/runeveryday/" />
+
+  <!-- Open Graph (카카오톡·문자 링크 미리보기) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RunEveryDay" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:url" content="https://dopahyomin.site/runeveryday/" />
+  <meta property="og:title" content="RunEveryDay — 누구나 함께 뛰는 오픈 러닝 플랫폼" />
+  <meta property="og:description" content="홈 화면에 앱처럼 설치하고 링크 하나로 친구에게 공유하세요 · 실시간 GPS · 코스 지도 · AI 코치 · 오픈 레이스" />
+  <meta property="og:image" content="https://dopahyomin.site/runeveryday/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="RunEveryDay 앱 아이콘과 소개" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RunEveryDay — 누구나 함께 뛰는 오픈 러닝 플랫폼" />
+  <meta name="twitter:description" content="홈 화면에 앱처럼 설치하고 링크 하나로 친구에게 공유하세요" />
+  <meta name="twitter:image" content="https://dopahyomin.site/runeveryday/og-image.png" />
+
+  <!-- iOS 홈 화면 웹앱 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RunEveryDay" />
+  <meta name="application-name" content="RunEveryDay" />
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+
+  <style>
+    :root{
+      --bg:#0A0D10; --bg2:#0F1519; --card:#141C20; --card2:#18232A;
+      --line:rgba(255,255,255,.09); --text:#F2F5EF; --muted:#93A3A8;
+      --volt:#B6FF3B; --cyan:#38E1FF; --coral:#FF6B6B; --gold:#FFD166;
+      --radius:22px;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;padding:0}
+    body{
+      background:
+        radial-gradient(900px 420px at 85% -80px, rgba(182,255,59,.16), transparent 60%),
+        radial-gradient(700px 400px at -10% 105%, rgba(56,225,255,.10), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+      line-height:1.5; min-height:100vh;
+      padding: max(18px, env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+    }
+    .wrap{max-width:520px;margin:0 auto}
+    a{color:inherit}
+    .hero{text-align:center;padding:14px 4px 8px}
+    .appicon{width:96px;height:96px;border-radius:24px;display:block;margin:0 auto 12px;
+      box-shadow:0 14px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(182,255,59,.18);}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--volt)}
+    .dot{width:9px;height:9px;border-radius:50%;background:var(--volt);box-shadow:0 0 12px rgba(182,255,59,.9);display:inline-block}
+    h1{font-size:32px;letter-spacing:-.02em;margin:6px 0 2px;font-weight:900}
+    .tag{color:var(--muted);font-size:14px;margin:0}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+    .chip{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#DCE7E2}
+    .chip.v{color:#0A0D10;background:var(--volt);border-color:transparent}
+
+    .card{background:linear-gradient(180deg,rgba(24,35,41,.96),rgba(17,24,28,.96));border:1px solid var(--line);
+      border-radius:var(--radius);padding:16px;margin-top:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .card h2{font-size:16px;margin:0 0 8px;font-weight:900}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+    .cta{padding:16px;margin-top:16px;text-align:center}
+    .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 16px;border-radius:16px;
+      font-size:16px;font-weight:900;text-decoration:none;border:1px solid transparent;cursor:pointer;
+      font-family:inherit;line-height:1.2;transition:transform .06s ease, filter .15s ease}
+    .btn:active{transform:scale(.985)}
+    .btn.primary{background:var(--volt);color:#0A0D10;box-shadow:0 8px 26px rgba(182,255,59,.24)}
+    .btn.primary:hover{filter:brightness(1.05)}
+    .btn.ghost{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--text);margin-top:10px}
+    .btn.soft{background:rgba(56,225,255,.10);border-color:rgba(56,225,255,.35);color:#CFF6FF;margin-top:10px}
+    .btn[hidden]{display:none}
+    .cta-state{font-size:12.5px;color:var(--muted);margin-top:10px;min-height:18px}
+    .cta-state.ok{color:var(--volt);font-weight:700}
+    .cta-state.warn{color:var(--gold)}
+
+    .steps{display:grid;gap:8px;margin-top:10px}
+    .step{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13.5px}
+    .step .n{flex:0 0 22px;height:22px;border-radius:50%;background:rgba(182,255,59,.16);color:var(--volt);font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+    .step b{color:#fff}
+    .kbd{display:inline-block;padding:1px 7px;border-radius:7px;background:#0A0D10;border:1px solid rgba(255,255,255,.18);font-weight:900;font-size:12.5px}
+
+    .guide{position:relative;transition:border-color .2s ease, box-shadow .2s ease}
+    .guide.focus{border-color:rgba(182,255,59,.6);box-shadow:0 0 0 3px rgba(182,255,59,.12), 0 10px 30px rgba(0,0,0,.25)}
+    .guide .badge{display:none;position:absolute;top:-11px;right:14px;background:var(--volt);color:#0A0D10;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px}
+    .guide.focus .badge{display:inline-block}
+    .guide .os{font-size:12px;color:var(--muted);font-weight:700}
+
+    .feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .f{background:linear-gradient(180deg,rgba(24,35,41,.96),rgba(17,24,28,.96));border:1px solid var(--line);border-radius:18px;padding:13px}
+    .f .e{font-size:20px}
+    .f .t{font-weight:900;font-size:14px;margin-top:4px}
+    .f .d{color:var(--muted);font-size:12px;margin-top:2px;line-height:1.45}
+
+    .notice{font-size:12.5px;color:#C9D6D2;background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.28);border-radius:16px;padding:12px 14px;margin-top:14px}
+    .notice b{color:var(--gold)}
+    .foot{text-align:center;color:#5E6C72;font-size:11.5px;margin-top:22px}
+    .foot a{color:#8FA1A6}
+    .stay-banner{display:none;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(182,255,59,.10);border:1px solid rgba(182,255,59,.35);color:#DDFFB0;font-size:12.5px;font-weight:700;text-align:center}
+
+    /* 홈 화면 앱(standalone)으로 열렸을 때: 잠깐 스플래시 후 본체로 이동 */
+    #splash{display:none;position:fixed;inset:0;background:var(--bg);z-index:99;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+    html.standalone #splash{display:flex}
+    html.standalone body{overflow:hidden}
+    html.standalone #splash img{width:112px;height:112px;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+    html.standalone #splash .s-t{font-weight:900;letter-spacing:.14em;font-size:15px}
+    html.standalone #splash .s-d{color:var(--muted);font-size:12.5px}
+    .spinner{width:22px;height:22px;border-radius:50%;border:3px solid rgba(182,255,59,.25);border-top-color:var(--volt);animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media (prefers-reduced-motion: reduce){ .spinner{animation:none} }
+    @media (max-width:360px){ h1{font-size:28px} .feat{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <div id="splash" aria-hidden="true">
+    <img src="./icon-192.png" alt="" />
+    <div class="s-t">RUNEVERYDAY</div>
+    <div class="spinner"></div>
+    <div class="s-d">앱을 여는 중이에요…</div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <img class="appicon" src="./icon-192.png" alt="RunEveryDay 앱 아이콘" width="96" height="96" />
+      <div class="eyebrow"><span class="dot"></span>RUN EVERY DAY</div>
+      <h1>RunEveryDay</h1>
+      <p class="tag">누구나 함께 뛰는 오픈 러닝 플랫폼</p>
+      <div class="chips">
+        <span class="chip v">📲 홈 화면 앱 설치</span>
+        <span class="chip">실시간 GPS</span>
+        <span class="chip">코스 지도</span>
+        <span class="chip">AI 코치</span>
+        <span class="chip">오픈 레이스</span>
+      </div>
+    </header>
+
+    <section class="card cta" aria-label="시작하기">
+      <div class="stay-banner" id="stayBanner">✅ 홈 화면 앱으로 실행 중이에요</div>
+
+      <button class="btn primary" id="installBtn" type="button" hidden>📲 홈 화면에 앱으로 설치</button>
+      <a class="btn primary" id="goBtn" href="https://sj-active.streamlit.app/" target="_blank" rel="noopener">🏃 RunEveryDay 바로 시작하기</a>
+      <button class="btn ghost" id="shareBtn" type="button">🔗 친구에게 링크 공유</button>
+      <div class="cta-state" id="state" role="status" aria-live="polite">무료 · 가입만 하면 바로 써요</div>
+    </section>
+
+    <section class="card guide" id="guideAndroid">
+      <span class="badge">이 기기에서 이렇게!</span>
+      <h2>🤖 갤럭시 · 안드로이드 (크롬)</h2>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><div>크롬 오른쪽 위 <b>⋮</b> 메뉴를 눌러요</div></div>
+        <div class="step"><span class="n">2</span><div><b>앱 설치</b> (또는 <b>홈 화면에 추가</b>) → <b>설치</b>를 누르면 끝!</div></div>
+      </div>
+      <p style="margin-top:8px">위 <b>📲 홈 화면에 앱으로 설치</b> 버튼이 보이면 그 버튼만 누르면 돼요. (크롬 앱 안에서 열었을 때는 오른쪽 위 <span class="kbd">⋮</span> → <b>앱 설치</b>)</p>
+    </section>
+
+    <section class="card guide" id="guideIphone">
+      <span class="badge">이 기기에서 이렇게!</span>
+      <h2>🍎 아이폰 (사파리)</h2>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><div>사파리 아래쪽 <b>공유 버튼</b> <span class="kbd">↑</span> 을 눌러요</div></div>
+        <div class="step"><span class="n">2</span><div>목록에서 <b>홈 화면에 추가</b> → 오른쪽 위 <b>추가</b>를 누르면 끝!</div></div>
+      </div>
+      <p style="margin-top:8px">카카오톡 안에서 열었다면 먼저 오른쪽 위 <span class="kbd">⋯</span> → <b>다른 브라우저로 열기(사파리)</b> 후 진행해요.</p>
+    </section>
+
+    <div class="feat">
+      <div class="f"><div class="e">📡</div><div class="t">실시간 GPS 러닝</div><div class="d">휴대폰 GPS로 달린 경로·거리·페이스를 기록해요.</div></div>
+      <div class="f"><div class="e">🗺️</div><div class="t">코스 지도</div><div class="d">GPX 코스를 공유하고 다른 러너의 경로를 따라 뛰어요.</div></div>
+      <div class="f"><div class="e">🤖</div><div class="t">AI 러닝 코치</div><div class="d">훈련 강도 진단·다음 러닝 처방·대회 로드맵까지.</div></div>
+      <div class="f"><div class="e">🏁</div><div class="t">피드 · 오픈 레이스</div><div class="d">응원·댓글 피드와 주간 거리 대결로 함께 뛰어요.</div></div>
+    </div>
+
+    <div class="notice">
+      💤 <b>처음 열 때 잠깐 기다릴 수 있어요.</b> 무료 서버를 쓰고 있어서 한동안 아무도 안 열었으면 첫 화면이 10~40초 걸려요. 한 번 깨면 바로 열리고, 이 페이지를 여는 동안 미리 깨워 둘게요.
+      <br /><br />
+      📵 <b>러닝 중에는 화면을 끄지 마세요.</b> 브라우저 기반 앱이라 화면이 꺼지거나 다른 앱으로 오래 가면 GPS 기록이 끊길 수 있어요(앱 안에 화면 꺼짐 방지 기능이 있어요).
+    </div>
+
+    <div class="card">
+      <h2>📲 설치하면 이렇게 달라져요</h2>
+      <p>홈 화면의 <b>RunEveryDay</b> 아이콘을 누르면 주소창 없는 전체 화면으로 열려요. 기록은 웹·앱이 같은 서버를 쓰기 때문에 폰에서 기록하고 PC에서 봐도 그대로 연동돼요.</p>
+    </div>
+
+    <div class="foot">
+      <a href="https://dopahyomin.site/">효민 포털</a> · RunEveryDay v3.3.1<br />
+      질문·건의는 운영진에게 · made for runners 🏃
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var APP_URL = 'https://sj-active.streamlit.app/';
+      var SHARE_URL = 'https://dopahyomin.site/runeveryday/';
+      var html = document.documentElement;
+      var params = new URLSearchParams(location.search);
+      var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+                       window.navigator.standalone === true;
+      var isStay = params.has('stay');
+
+      // 1) 홈 화면 앱으로 실행되면 잠깐 스플래시를 보여주고 본체(RunEveryDay)로 바로 이동
+      if (standalone && !isStay) {
+        html.classList.add('standalone');
+        setTimeout(function () { location.replace(APP_URL); }, 350);
+        return;
+      }
+      if (standalone && isStay) {
+        var sb = document.getElementById('stayBanner');
+        if (sb) sb.style.display = 'block';
+      }
+
+      // 2) 이 기기에 맞는 설치 안내를 위로 강조
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/.test(ua);
+      var ga = document.getElementById('guideAndroid');
+      var gi = document.getElementById('guideIphone');
+      if (isIOS && gi) { gi.classList.add('focus'); if (gi.parentNode && ga) gi.parentNode.insertBefore(gi, ga); }
+      else if (isAndroid && ga) { ga.classList.add('focus'); }
+
+      // 3) 상태 문구 도우미
+      var state = document.getElementById('state');
+      function say(text, kind) {
+        if (!state) return;
+        state.textContent = text;
+        state.className = 'cta-state' + (kind ? ' ' + kind : '');
+      }
+
+      // 4) 안드로이드 크롬: beforeinstallprompt 를 잡아 원탭 설치 버튼으로
+      var installBtn = document.getElementById('installBtn');
+      var deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.hidden = false;
+        say('버튼 한 번으로 홈 화면에 설치할 수 있어요!', 'ok');
+      });
+      if (installBtn) installBtn.addEventListener('click', function () {
+        if (!deferredPrompt) return;
+        var p = deferredPrompt.prompt();
+        var done = function (choice) {
+          deferredPrompt = null;
+          installBtn.hidden = true;
+          if (choice && choice.outcome === 'accepted') {
+            say('설치 중이에요… 홈 화면의 RunEveryDay 아이콘을 눌러 열어보세요!', 'ok');
+          } else {
+            say('언제든지 크롬 ⋮ 메뉴 → 홈 화면에 추가 로 설치할 수 있어요.', 'warn');
+          }
+        };
+        if (p && p.then) { p.then(function () { return deferredPrompt ? deferredPrompt.userChoice : null; }).then(done).catch(function () { done(null); }); }
+        else if (deferredPrompt && deferredPrompt.userChoice) { deferredPrompt.userChoice.then(done); }
+      });
+      window.addEventListener('appinstalled', function () {
+        if (installBtn) installBtn.hidden = true;
+        say('🎉 홈 화면에 설치 완료! RunEveryDay 아이콘을 눌러 시작하세요.', 'ok');
+      });
+
+      // 5) 공유: Web Share API → 없으면 링크 복사
+      var shareBtn = document.getElementById('shareBtn');
+      function copyFallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = SHARE_URL; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          var ok = document.execCommand && document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) { say('링크가 복사됐어요! 카톡에 붙여 넣어 보내세요.', 'ok'); return; }
+        } catch (err) {}
+        window.prompt('이 링크를 복사해서 보내세요:', SHARE_URL);
+      }
+      if (shareBtn) shareBtn.addEventListener('click', function () {
+        if (navigator.share) {
+          navigator.share({ title: 'RunEveryDay', text: '누구나 함께 뛰는 오픈 러닝 플랫폼 — 홈 화면에 앱처럼 설치해요 🏃', url: SHARE_URL })
+            .then(function () { say('공유 창을 열었어요!', 'ok'); })
+            .catch(function (err) { if (!err || err.name !== 'AbortError') copyFallback(); });
+        } else { copyFallback(); }
+      });
+
+      // 6) 설치 페이지를 여는 동안 Streamlit 서버를 미리 깨워 둔다(CORS 없이 GET 한 번)
+      var warmed = false;
+      function warm() {
+        if (warmed) return; warmed = true;
+        try { fetch(APP_URL, { mode: 'no-cors', cache: 'no-store', credentials: 'omit' }).catch(function () {}); } catch (e) {}
+      }
+      if (isIOS || isAndroid) { setTimeout(warm, 600); }
+      var goBtn = document.getElementById('goBtn');
+      if (goBtn) {
+        goBtn.addEventListener('pointerdown', warm);
+        goBtn.addEventListener('click', function () { warm(); say('RunEveryDay를 여는 중이에요… 잠들어 있으면 잠깐(10~40초) 걸릴 수 있어요.'); });
+      }
+
+      // 7) 서비스 워커 등록(설치 요건 + 오프라인에서도 설치 페이지가 뜨게)
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
